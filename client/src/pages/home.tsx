@@ -209,16 +209,6 @@ export default function Home() {
               <p className="text-lg text-muted-foreground mb-8" data-testid="about-text-2">
                 Now, we use our experience and professional training to help other men navigate their path to recovery. We specialize in substance use disorder treatment and mental health support, providing compassionate, evidence-based care.
               </p>
-              <div className="grid grid-cols-2 gap-6">
-                <Card className="p-4">
-                  <div className="text-2xl font-bold text-primary mb-2" data-testid="stat-lives">500+</div>
-                  <div className="text-sm text-muted-foreground">Lives Transformed</div>
-                </Card>
-                <Card className="p-4">
-                  <div className="text-2xl font-bold text-secondary mb-2" data-testid="stat-success">95%</div>
-                  <div className="text-sm text-muted-foreground">Success Rate</div>
-                </Card>
-              </div>
             </div>
             <div className="relative">
               <img 
