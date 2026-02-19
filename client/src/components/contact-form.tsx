@@ -73,9 +73,12 @@ export function ContactForm() {
   return (
     <Card data-testid="contact-form-card">
       <CardContent className="p-8">
-        <h3 className="text-2xl font-semibold text-foreground mb-6" data-testid="contact-form-title">
-          Get in Touch
+        <h3 className="text-2xl font-semibold text-foreground mb-2" data-testid="contact-form-title">
+          Request a Free Consultation
         </h3>
+        <p className="text-muted-foreground text-sm mb-6">
+          Confidential. No obligation. We typically respond within 24 hours.
+        </p>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" data-testid="contact-form">
             <div className="grid md:grid-cols-2 gap-4">
@@ -183,11 +186,11 @@ export function ContactForm() {
               name="message"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Message</FormLabel>
+                    <FormLabel>Message</FormLabel>
                   <FormControl>
                     <Textarea 
                       rows={4} 
-                      placeholder="Tell us about your situation and how we can help..." 
+                      placeholder="Share as much or as little as you're comfortable with. We're here to listen." 
                       {...field} 
                       data-testid="textarea-message"
                     />
@@ -197,13 +200,19 @@ export function ContactForm() {
               )}
             />
             
+            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+              <span className="flex items-center gap-1.5">✓ 100% confidential</span>
+              <span className="flex items-center gap-1.5">✓ Response within 24 hours</span>
+              <span className="flex items-center gap-1.5">✓ No obligation</span>
+            </div>
+            
             <Button 
               type="submit" 
               className="w-full bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-4 text-lg font-semibold"
               disabled={isSubmitting}
               data-testid="button-submit"
             >
-              {isSubmitting ? "Sending..." : "Send Message"}
+              {isSubmitting ? "Sending..." : "Request a Free Consultation"}
             </Button>
           </form>
         </Form>
