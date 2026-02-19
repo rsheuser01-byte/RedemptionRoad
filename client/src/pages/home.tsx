@@ -3,11 +3,19 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ContactForm } from "@/components/contact-form";
 import { useIsMobile } from "@/hooks/use-mobile";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { 
   Users, 
   Heart, 
   Home as HomeIcon, 
-  Calendar, 
+  Calendar as CalendarIcon, 
   Phone, 
   MapPin, 
   Mail, 
@@ -312,7 +320,7 @@ export default function Home() {
             <div>
             <Card className="p-8 rounded-2xl border-0 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-testid="service-aftercare">
               <div className="text-primary text-3xl mb-4">
-                <Calendar className="w-8 h-8" />
+                <CalendarIcon className="w-8 h-8" />
               </div>
               <h3 className="text-xl font-semibold text-foreground mb-4">Aftercare Planning</h3>
               <p className="text-muted-foreground mb-6">
@@ -608,8 +616,10 @@ export default function Home() {
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-3">Recovery Guides</h3>
               <p className="text-muted-foreground text-sm mb-4">Comprehensive guides covering addiction, recovery stages, and maintaining sobriety.</p>
-              <Button variant="link" className="text-primary hover:text-primary/80 text-sm font-medium p-0 transition-colors duration-300">
-                Download Guides →
+              <Button variant="link" className="text-primary hover:text-primary/80 text-sm font-medium p-0 transition-colors duration-300" asChild>
+                <a href="https://www.aaonlinemeeting.net/aa-pamphlets.html" target="_blank" rel="noopener noreferrer">
+                  Download Guides →
+                </a>
               </Button>
             </Card>
             </div>
@@ -621,8 +631,10 @@ export default function Home() {
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-3">Family Support</h3>
               <p className="text-muted-foreground text-sm mb-4">Resources for families dealing with a loved one's addiction and recovery process.</p>
-              <Button variant="link" className="text-primary hover:text-primary/80 text-sm font-medium p-0 transition-colors duration-300">
-                Learn More →
+              <Button variant="link" className="text-primary hover:text-primary/80 text-sm font-medium p-0 transition-colors duration-300" asChild>
+                <a href="https://al-anon.org/" target="_blank" rel="noopener noreferrer">
+                  Learn More →
+                </a>
               </Button>
             </Card>
             </div>
@@ -630,13 +642,48 @@ export default function Home() {
             <div>
             <Card className="p-6 rounded-2xl border-0 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300" data-testid="resource-events">
               <div className="text-primary text-2xl mb-4">
-                <Calendar className="w-6 h-6" />
+                <CalendarIcon className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-3">Events & Workshops</h3>
               <p className="text-muted-foreground text-sm mb-4">Regular community events, workshops, and support group meetings.</p>
-              <Button variant="link" className="text-primary hover:text-primary/80 text-sm font-medium p-0 transition-colors duration-300">
-                View Calendar →
-              </Button>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="link" className="text-primary hover:text-primary/80 text-sm font-medium p-0 transition-colors duration-300">
+                    View Calendar →
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-md">
+                  <DialogHeader>
+                    <DialogTitle>Event Calendar</DialogTitle>
+                  </DialogHeader>
+                  <div className="flex flex-col gap-6">
+                    <CalendarComponent
+                      mode="single"
+                      modifiers={{
+                        friday: (date) => date.getDay() === 5,
+                      }}
+                      modifiersClassNames={{
+                        friday: "bg-primary/20 text-primary font-semibold ring-2 ring-primary/50",
+                      }}
+                    />
+                    <div className="rounded-lg border bg-muted/50 p-4">
+                      <h4 className="font-semibold text-foreground mb-2">Certain Steps Meeting</h4>
+                      <p className="text-muted-foreground text-sm">
+                        Every Friday night
+                      </p>
+                      <p className="text-muted-foreground text-sm">
+                        8:00 PM – 9:00 PM
+                      </p>
+                      <p className="text-muted-foreground text-sm font-medium mt-2">
+                        LRCC
+                      </p>
+                      <p className="text-muted-foreground text-sm">
+                        1710 S 5th St
+                      </p>
+                    </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
             </Card>
             </div>
 
