@@ -86,6 +86,13 @@ export default function Home() {
                 >
                   Success Stories
                 </button>
+                <button 
+                  onClick={() => scrollToSection('resources')} 
+                  className="text-muted-foreground hover:text-primary transition-all duration-300 ease-out px-3 py-2 text-sm font-medium"
+                  data-testid="nav-resources"
+                >
+                  Resources
+                </button>
                 <Button 
                   onClick={() => scrollToSection('contact')}
                   className="bg-primary text-primary-foreground hover:bg-primary/90"
@@ -140,6 +147,13 @@ export default function Home() {
                   data-testid="mobile-nav-testimonials"
                 >
                   Success Stories
+                </button>
+                <button 
+                  onClick={() => scrollToSection('resources')}
+                  className="block w-full text-left px-3 py-2 text-base font-medium text-muted-foreground hover:text-primary transition-colors"
+                  data-testid="mobile-nav-resources"
+                >
+                  Resources
                 </button>
                 <Button 
                   onClick={() => scrollToSection('contact')}
