@@ -71,7 +71,7 @@ export function ContactForm() {
   };
 
   return (
-    <Card data-testid="contact-form-card">
+    <Card data-testid="contact-form-card" className="min-w-0 w-full max-w-full overflow-hidden">
       <CardContent className="p-8">
         <h3 className="text-2xl font-semibold text-foreground mb-2" data-testid="contact-form-title">
           Request a Free Consultation
@@ -80,7 +80,7 @@ export function ContactForm() {
           Confidential. No obligation. We typically respond within 24 hours.
         </p>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" data-testid="contact-form">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 w-full min-w-0" data-testid="contact-form">
             <div className="grid md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}

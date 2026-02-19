@@ -597,7 +597,7 @@ export default function Home() {
       </section>
 
       {/* Resources Section */}
-      <section className="py-20 bg-muted">
+      <section id="resources" className="py-20 bg-muted">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="resources-title">
@@ -704,8 +704,8 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="contact" className="py-20 bg-background overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4" data-testid="contact-title">
               Take the First Step Today
@@ -715,12 +715,14 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid lg:grid-cols-2 gap-12 min-w-0">
             {/* Contact Form */}
-            <ContactForm />
+            <div className="min-w-0">
+              <ContactForm />
+            </div>
 
             {/* Contact Information */}
-            <div className="space-y-8">
+            <div className="space-y-8 min-w-0">
               <Card className="p-8 rounded-2xl border-0 shadow-md">
                 <h3 className="text-2xl font-semibold text-foreground mb-6" data-testid="contact-info-title">Contact Information</h3>
                 <div className="space-y-6">
@@ -752,7 +754,7 @@ export default function Home() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-foreground mb-1">Email</h4>
-                      <a href="mailto:george.recoveryconsultants@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">george.recoveryconsultants@gmail.com</a>
+                      <a href="mailto:george.recoveryconsultants@gmail.com" className="text-muted-foreground hover:text-primary transition-colors break-all">george.recoveryconsultants@gmail.com</a>
                     </div>
                   </div>
                   <div className="flex items-start" data-testid="contact-hours">
@@ -786,9 +788,9 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-foreground text-background py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8">
+      <footer className="bg-foreground text-background py-12 overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
+          <div className="grid md:grid-cols-4 gap-8 min-w-0">
             <div className="md:col-span-2">
               <h3 className="text-xl font-bold mb-4" data-testid="footer-title">Support Recovery Consultants LLC</h3>
               <p className="text-background/80 mb-4" data-testid="footer-description">
@@ -807,15 +809,15 @@ export default function Home() {
             <div>
               <h4 className="font-semibold mb-4">Resources</h4>
               <ul className="space-y-2 text-background/80">
-                <li><Button variant="link" className="text-background/80 hover:text-background transition-colors p-0 h-auto" data-testid="footer-link-guides">Recovery Guides</Button></li>
-                <li><Button variant="link" className="text-background/80 hover:text-background transition-colors p-0 h-auto" data-testid="footer-link-family-support">Family Support</Button></li>
-                <li><Button variant="link" className="text-background/80 hover:text-background transition-colors p-0 h-auto" data-testid="footer-link-crisis">Crisis Help</Button></li>
-                <li><Button variant="link" className="text-background/80 hover:text-background transition-colors p-0 h-auto" data-testid="footer-link-events">Events</Button></li>
+                <li><Button variant="link" className="text-background/80 hover:text-background transition-colors p-0 h-auto" asChild data-testid="footer-link-guides"><a href="https://www.aaonlinemeeting.net/aa-pamphlets.html" target="_blank" rel="noopener noreferrer">Recovery Guides</a></Button></li>
+                <li><Button variant="link" className="text-background/80 hover:text-background transition-colors p-0 h-auto" asChild data-testid="footer-link-family-support"><a href="https://al-anon.org/" target="_blank" rel="noopener noreferrer">Family Support</a></Button></li>
+                <li><button onClick={() => scrollToSection('contact')} className="hover:text-background transition-colors text-left text-background/80" data-testid="footer-link-crisis">Crisis Help</button></li>
+                <li><button onClick={() => scrollToSection('resources')} className="hover:text-background transition-colors text-left text-background/80" data-testid="footer-link-events">Events</button></li>
               </ul>
             </div>
           </div>
           <div className="border-t border-background/20 mt-8 pt-8 text-center text-background/60">
-            <p data-testid="footer-copyright">&copy; 2024 Support Recovery Consultants LLC. All rights reserved. | Privacy Policy | Terms of Service</p>
+            <p data-testid="footer-copyright" className="break-words">&copy; 2024 Support Recovery Consultants LLC. All rights reserved. | Privacy Policy | Terms of Service</p>
           </div>
         </div>
       </footer>
