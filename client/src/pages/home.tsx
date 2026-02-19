@@ -652,11 +652,11 @@ export default function Home() {
                     View Calendar →
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="max-w-md">
+                <DialogContent className="max-w-lg">
                   <DialogHeader>
                     <DialogTitle>Event Calendar</DialogTitle>
                   </DialogHeader>
-                  <div className="flex flex-col gap-6">
+                  <div className="flex flex-col sm:flex-row gap-6 items-start">
                     <CalendarComponent
                       mode="single"
                       modifiers={{
@@ -666,22 +666,37 @@ export default function Home() {
                         friday: "bg-primary/20 text-primary font-semibold ring-2 ring-primary/50",
                       }}
                     />
-                    <div className="rounded-lg border bg-muted/50 p-4">
-                      <h4 className="font-semibold text-foreground mb-2">Certain Steps Meeting</h4>
-                      <p className="text-muted-foreground text-sm">
-                        Every Friday night
-                      </p>
-                      <p className="text-muted-foreground text-sm">
-                        8:00 PM – 9:00 PM
-                      </p>
-                      <p className="text-muted-foreground text-sm font-medium mt-2">
-                        LRCC
-                      </p>
-                      <p className="text-muted-foreground text-sm">
-                        1710 S 5th St
-                      </p>
+                    <div className="flex flex-col items-center gap-4 flex-1 min-w-0 w-full">
+                      <img
+                        src="/images/aa-logo.png"
+                        alt="Alcoholics Anonymous"
+                        className="w-36 h-auto shrink-0 object-contain"
+                      />
+                      <div className="rounded-lg border bg-muted/50 p-4 w-full">
+                        <h4 className="font-semibold text-foreground mb-2">Certain Steps Meeting</h4>
+                        <p className="text-muted-foreground text-sm">
+                          Every Friday night
+                        </p>
+                        <p className="text-muted-foreground text-sm">
+                          8:00 PM – 9:00 PM
+                        </p>
+                        <p className="text-muted-foreground text-sm font-medium mt-2">
+                          LRCC
+                        </p>
+                        <p className="text-muted-foreground text-sm">
+                          1710 S 5th St
+                        </p>
+                      </div>
                     </div>
                   </div>
+                  <a
+                    href="https://loukyaa.org/meetings/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-center text-sm text-primary hover:text-primary/80 hover:underline pt-2 border-t"
+                  >
+                    Find more meetings in Louisville →
+                  </a>
                 </DialogContent>
               </Dialog>
             </Card>
